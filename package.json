@@ -5,7 +5,12 @@
   "license": "SEE LICENSE IN license.txt",
   "dependencies": {
     "deasync": "0.1.x",
-    "vitest": "^5.0.3",
     "xml2js": "0.4.x"
+  },
+  "devDependencies": {
+    "vitest": "^5.0.3"
+  },
+  "scripts": {
+    "test": "vitest"
   }
 }
