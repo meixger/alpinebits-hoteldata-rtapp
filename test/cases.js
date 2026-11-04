@@ -43,6 +43,36 @@ module.exports = [
         expect: {double: 530}       // 5 * 106
     },
     {
+        name: 'sample: 2 adults, no children (std occupancy 2)',
+        file: SAMPLE_2020, occ: ['double', 1, 2, 4, 'undefined'],
+        arr: '2014-03-03', dep: '2014-03-08', adults: 2,
+        expect: {double: 960}       // 5 * 2 * 96
+    },
+    {
+        name: 'sample: 2 adults, no children, room for exactly 2 (min = std = max = 2, no children allowed)',
+        file: SAMPLE_2020, occ: ['double', 2, 2, 2, 0],
+        arr: '2014-03-03', dep: '2014-03-08', adults: 2,
+        expect: {double: 960}
+    },
+    {
+        name: 'sample with per room rates: 2 adults, no children',
+        file: 'fixtures/per-room.xml', occ: ['double', 1, 2, 4, 'undefined'],
+        arr: '2014-03-03', dep: '2014-03-08', adults: 2,
+        expect: {double: 480}       // 5 * 96
+    },
+    {
+        name: 'sample with per room rates: 1 adult',
+        file: 'fixtures/per-room.xml', occ: ['double', 1, 2, 4, 'undefined'],
+        arr: '2014-03-03', dep: '2014-03-08', adults: 1,
+        expect: {double: 530}       // 5 * 106
+    },
+    {
+        name: 'sample with per room rates: 3 adults',
+        file: 'fixtures/per-room.xml', occ: ['double', 1, 2, 4, 'undefined'],
+        arr: '2014-03-03', dep: '2014-03-08', adults: 3,
+        expect: {double: 864}       // 5 * (96 + 76.8)
+    },
+    {
         name: 'sample: 3 adults (one additional adult)',
         file: SAMPLE_2020, occ: ['double', 1, 2, 4, 'undefined'],
         arr: '2014-03-03', dep: '2014-03-08', adults: 3,
