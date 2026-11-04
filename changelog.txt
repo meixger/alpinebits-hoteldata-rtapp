@@ -1,3 +1,12 @@
+rtapp v. 2.1.1 (release 2026-11-04)
+
+    - bug fix: guests declared as children are now classified according to the first OfferRule
+      (step 0 of the cost computation): if the adult Occupancy element has no MinAge all guests
+      are adults, otherwise every guest >= MinAge is an adult; previously rtapp rejected such
+      stays instead of pricing them (this was made explicit in 2026-10, but has always been the
+      meaning of the first OfferRule, so it applies to all supported versions)
+
+
 rtapp v. 2.1.0 (release 2026-11-04)
 
     bug fixes, verified against AlpineBits HotelData 2020-10 (the fixes apply to all supported versions):

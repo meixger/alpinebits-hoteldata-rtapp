@@ -97,10 +97,28 @@ module.exports = [
         expect: {}
     },
     {
-        name: 'sample: a "child" aged 16 is not a child according to the offer rule',
+        name: 'sample: a "child" aged 16 is classified as adult by the first offer rule (MinAge 16)',
         file: SAMPLE_2020, occ: ['double', 2, 2, 4, 'undefined'],
         arr: '2014-03-03', dep: '2014-03-08', adults: 2, children: [16],
-        expect: {}
+        expect: {double: 1344}      // 5 * (2 * 96 + 76.8)
+    },
+    {
+        name: 'sample: "children" aged 15 and 16, only the 16 year old is classified as adult',
+        file: SAMPLE_2020, occ: ['double', 2, 2, 4, 'undefined'],
+        arr: '2014-03-03', dep: '2014-03-08', adults: 1, children: [15, 16],
+        expect: {double: 1296}      // 5 * (2 * 96 + 67.2)
+    },
+    {
+        name: 'first offer rule without adult MinAge: all guests are adults',
+        file: 'fixtures/all-adults.xml', occ: ['double', 1, 2, 4, 'undefined'],
+        arr: '2014-03-03', dep: '2014-03-08', adults: 2, children: [5],
+        expect: {double: 1344}      // 5 * (2 * 96 + 76.8)
+    },
+    {
+        name: 'first offer rule without adult MinAge: a single "child" is an adult',
+        file: 'fixtures/all-adults.xml', occ: ['double', 1, 2, 4, 'undefined'],
+        arr: '2014-03-03', dep: '2014-03-08', adults: 0, children: [5],
+        expect: {double: 530}       // 5 * 106
     },
     {
         name: 'sample (contrib, emojis): 2 adults + children 3, 15',
