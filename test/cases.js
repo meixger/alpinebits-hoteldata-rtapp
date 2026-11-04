@@ -29,7 +29,13 @@ var SAMPLE_2022 = 'samples/2022-10/RatePlans-OTA_HotelRatePlanNotifRQ.xml';
 var EMOJI_2022 = 'samples/2022-10/RatePlans-OTA_HotelRatePlanNotifRQ-offer-with-emojis.xml';
 var OFFSET_2022 = 'samples/2022-10/RatePlans-OTA_HotelRatePlanNotifRQ-min-max-booking-offset.xml';
 
+var SAMPLE_2024 = 'samples/2024-10/RatePlans-OTA_HotelRatePlanNotifRQ.xml';
+var EMOJI_2024 = 'samples/2024-10/RatePlans-OTA_HotelRatePlanNotifRQ-offer-with-emojis.xml';
+var OFFSET_2024 = 'samples/2024-10/RatePlans-OTA_HotelRatePlanNotifRQ-min-max-booking-offset.xml';
+
 var FROM_2022 = ['2022-10', '2024-10', '2026-10'];
+var FROM_2024 = ['2024-10', '2026-10'];
+var BEFORE_2024 = ['2017-10', '2018-10', '2020-10', '2022-10'];
 var BEFORE_2022 = ['2017-10', '2018-10', '2020-10'];
 
 module.exports = [
@@ -170,6 +176,51 @@ module.exports = [
         file: OFFSET_2022, occ: ['FW', 1, 2, 4, 'undefined'],
         arr: '2014-11-03', dep: '2014-11-08', adults: 2,
         error: /static/
+    },
+
+    // official samples (2024-10) ---------------------------------------------------------------------------------
+
+    {
+        name: 'sample 2024-10 (Full): 2 adults + children 3, 15',
+        file: SAMPLE_2024, occ: ['double', 2, 2, 4, 'undefined'], versions: FROM_2024,
+        arr: '2023-03-03', dep: '2023-03-08', adults: 2, children: [3, 15],
+        expect: {double: 1488}
+    },
+    {
+        name: 'sample 2024-10 (Full): 2 adults, no children',
+        file: SAMPLE_2024, occ: ['double', 2, 2, 2, 'undefined'], versions: FROM_2024,
+        arr: '2023-03-03', dep: '2023-03-08', adults: 2,
+        expect: {double: 960}
+    },
+    {
+        name: 'sample 2024-10: RatePlanNotifType Full is not valid before 2024-10',
+        file: SAMPLE_2024, occ: ['double', 2, 2, 4, 'undefined'], versions: BEFORE_2024,
+        arr: '2023-03-03', dep: '2023-03-08', adults: 2,
+        error: /RatePlanNotifType = "New"/
+    },
+    {
+        name: 'sample 2024-10 (contrib, emojis): 2 adults + children 3, 15',
+        file: EMOJI_2024, occ: ['double', 2, 2, 4, 'undefined'], versions: FROM_2024,
+        arr: '2021-03-03', dep: '2021-03-08', adults: 2, children: [3, 15],
+        expect: {double: 1488}
+    },
+    {
+        name: 'sample 2024-10 (contrib, min-max-booking-offset): still without static rate, rejected',
+        file: OFFSET_2024, occ: ['FW', 1, 2, 4, 'undefined'],
+        arr: '2014-11-03', dep: '2014-11-08', adults: 2,
+        error: /static/
+    },
+    {
+        name: 'item supplement (24) before 2024-10: priced at the first day',
+        file: 'fixtures/supplement-item.xml', occ: ['double', 1, 2, 4, 'undefined'], versions: BEFORE_2024,
+        arr: '2014-03-03', dep: '2014-03-08', adults: 2,
+        expect: {double: 970}       // 960 + 10
+    },
+    {
+        name: 'item supplement (24) since 2024-10: per stay, averaged over the days where it applies',
+        file: 'fixtures/supplement-item.xml', occ: ['double', 1, 2, 4, 'undefined'], versions: FROM_2024,
+        arr: '2014-03-03', dep: '2014-03-08', adults: 2,
+        expect: {double: 973.6}     // 960 + (10 + 10 + 16 + 16 + 16) / 5
     },
 
     // pets (2022-10) -----------------------------------------------------------------------------------------------

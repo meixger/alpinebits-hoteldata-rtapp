@@ -1,3 +1,16 @@
+rtapp v. 2.3.0 (release 2026-11-04)
+
+    - added feature: support for AlpineBits HotelData 2024-10 (-p 2024-10)
+
+    - 2024-10: RatePlanNotifType = "Full" replaces "New"; rtapp also accepts the deprecated "New",
+      since the 2024-10 schema still allows it
+
+    - 2024-10: supplements with ChargeTypeCode 24 (item) are "per stay": their amount is averaged
+      over the days where the supplement applies, like 18 and 20 (before 2024-10 the amount of
+      the first day is used); ChargeTypeCode 12 is no longer mentioned by the text but still
+      allowed by the schema, rtapp keeps treating it as per stay
+
+
 rtapp v. 2.2.0 (release 2026-11-04)
 
     - added feature: support for AlpineBits HotelData 2022-10 (-p 2022-10)

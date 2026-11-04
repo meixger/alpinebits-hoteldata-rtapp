@@ -49,7 +49,7 @@
  -pets <number of pets> is optional (default 0) and only allowed with protocol version 2022-10 or later,
  it is used to check pets BookingRules and to apply pets supplements
 
- -p <protocol_version> is optional and can be 2017-10 (the default), 2018-10, 2020-10 or 2022-10
+ -p <protocol_version> is optional and can be 2017-10 (the default), 2018-10, 2020-10, 2022-10 or 2024-10
 
 
  author:
