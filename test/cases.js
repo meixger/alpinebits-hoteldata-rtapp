@@ -33,6 +33,8 @@ var SAMPLE_2024 = 'samples/2024-10/RatePlans-OTA_HotelRatePlanNotifRQ.xml';
 var EMOJI_2024 = 'samples/2024-10/RatePlans-OTA_HotelRatePlanNotifRQ-offer-with-emojis.xml';
 var OFFSET_2024 = 'samples/2024-10/RatePlans-OTA_HotelRatePlanNotifRQ-min-max-booking-offset.xml';
 
+var JOIN_2026 = 'samples/2026-10/RatePlans-OTA_HotelRatePlanNotifRQ-ratePlanJoin.xml';
+
 var FROM_2022 = ['2022-10', '2024-10', '2026-10'];
 var FROM_2024 = ['2024-10', '2026-10'];
 var BEFORE_2024 = ['2017-10', '2018-10', '2020-10', '2022-10'];
@@ -278,6 +280,27 @@ module.exports = [
         file: SAMPLE_2020, occ: ['double', 2, 2, 4, 'undefined'], versions: BEFORE_2022,
         arr: '2014-03-03', dep: '2014-03-08', adults: 2, pets: 1,
         error: /since protocol version 2022-10/
+    },
+
+    // rate plan joining (sample introduced in 2026-10, but the feature exists since 2017-10) -------------------
+
+    {
+        name: 'join sample: Saturday to Saturday, the alternative version uses the master offers (7 = 6 + 1)',
+        file: JOIN_2026, occ: ['DOUBLE', 1, 2, 4, 'undefined'],
+        arr: '2027-01-09', dep: '2027-01-16', adults: 2,
+        expect_by_plan: {'STD-HB': {DOUBLE: 1320}, 'STD-BB': {DOUBLE: 1020}}      // 6 * 2 * 110, 6 * 2 * 85
+    },
+    {
+        name: 'join sample: arrival on Saturday, departure on Wednesday is forbidden by the master offer rule',
+        file: JOIN_2026, occ: ['DOUBLE', 1, 2, 4, 'undefined'],
+        arr: '2027-01-09', dep: '2027-01-13', adults: 2,
+        expect_by_plan: {}
+    },
+    {
+        name: 'join sample: 1 adult',
+        file: JOIN_2026, occ: ['DOUBLE', 1, 2, 4, 'undefined'],
+        arr: '2027-01-09', dep: '2027-01-16', adults: 1,
+        expect_by_plan: {'STD-HB': {DOUBLE: 780}, 'STD-BB': {DOUBLE: 630}}        // 6 * 130, 6 * 105
     },
 
     // regression fixtures ----------------------------------------------------------------------------------------
