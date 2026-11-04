@@ -1,3 +1,37 @@
+rtapp v. 2.1.0 (release 2026-11-04)
+
+    bug fixes, verified against AlpineBits HotelData 2020-10 (the fixes apply to all supported versions):
+
+    - bug fix: rtapp exited with "ReferenceError: currency is not defined" as soon as a
+      mandatory supplement matched a stay (regression introduced in 2.0.0)
+
+    - bug fix: supplements per stay (ChargeTypeCode 12, 18, 20) were divided by the number of
+      nights of the stay, instead of being averaged over the days where the supplement applies
+      (and rounded to two decimal places) as required by the standard
+
+    - bug fix: date dependent Supplement elements without the Amount attribute were rejected,
+      while the standard says the supplement is simply not available in that period
+
+    - bug fix: a free nights discount with DiscountPattern was also applied to the trailing
+      incomplete block of nights (e.g. with 7/2 a stay of 13 nights got 3 free nights instead of 2)
+
+    - bug fix: a free nights discount could be applied to a single night of a rate with
+      UnitMultiplier > 1, the standard allows free nights only with UnitMultiplier = 1
+
+    - bug fix: some numeric attributes were compared as strings, so valid offers were rejected
+      (e.g. NightsRequired="10" NightsDiscounted="2" or MinOccupancy="2" MaxOccupancy="10")
+
+    - bug fix: family offers with MinCount lower than LastQualifyingPosition (e.g. MinCount="0")
+      were rejected, the standard allows any MinCount >= 0
+
+    - bug fix: a Min/MaxAdvancedBookingOffset not in the form PxD caused a TypeError instead of a
+      validation error
+
+    - CurrencyCode (2020-10) must now be three uppercase letters (ISO 4217)
+
+    - added a test suite (npm test) with the official samples and regression fixtures
+
+
 
 rtapp v. 2.0.0 (release 2020-11-22)
 
