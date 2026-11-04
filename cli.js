@@ -1,6 +1,6 @@
 /*
 
- AlpineBits rate plan test application (rtapp-201710)
+ AlpineBits rate plan test application (rtapp)
 
  (C) 2018-2020 AlpineBits Alliance
  based on previous work (C) 2014-2015 TIS innovation park
@@ -27,6 +27,8 @@
 
  [ -b <booking_date> ]
 
+ [ -pets <number of pets> ]
+
  [ -p <protocol_version> ]
 
  [ -v  | -vv ]
@@ -44,7 +46,10 @@
  -b <booking_date> is optional and used to test Min/MaxAdvancedBookingOffset, if the date is not
  given the current date is assumed
 
- -p <protocol_version> is optional and can be either 2017-10 (the default), 2018-10 or 2020-10
+ -pets <number of pets> is optional (default 0) and only allowed with protocol version 2022-10 or later,
+ it is used to check pets BookingRules and to apply pets supplements
+
+ -p <protocol_version> is optional and can be 2017-10 (the default), 2018-10, 2020-10 or 2022-10
 
 
  author:
@@ -61,7 +66,7 @@ var fs = require('fs');
 var engine = require('./lib/engine');
 
 
-var rpmsg_name, rpmsg_data, arrival, departure, num_adults, children_ages = [], occupancy = [], booking_date, protocol_version;
+var rpmsg_name, rpmsg_data, arrival, departure, num_adults, children_ages = [], occupancy = [], booking_date, protocol_version, pets;
 
 var show_info1 = false;
 var show_info2 = false;
@@ -81,6 +86,7 @@ if (process.argv.length <= 2) {
     console.log('                   -n <number of adults>');
     console.log('                 [ -c <child one age> [ <child two age> [...] ] ]');
     console.log('                 [ -b <booking_date> ]');
+    console.log('                 [ -pets <number of pets> ]');
     console.log('                 [ -p <protocol_version> ]');
     console.log('                 [ -v  | -vv ]');
     process.exit(0);
@@ -106,6 +112,7 @@ for (i = 2; i < process.argv.length; i++) {
             case '-c':
             case '-b':
             case '-p':
+            case '-pets':
                 state = str;
                 break;
             default:
@@ -146,6 +153,9 @@ for (i = 2; i < process.argv.length; i++) {
                 break;
             case '-p':
                 protocol_version = str;
+                break;
+            case '-pets':
+                pets = str;
                 break;
             default:
                 err_exit('could not parse argument list near token: ' + str);
@@ -191,7 +201,8 @@ try {
         children_ages: children_ages,
         occupancy: occupancy,
         booking_date: booking_date,
-        protocol_version: protocol_version
+        protocol_version: protocol_version,
+        pets: pets
     });
 
     console.log();

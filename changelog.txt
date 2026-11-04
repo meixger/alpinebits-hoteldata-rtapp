@@ -1,3 +1,24 @@
+rtapp v. 2.2.0 (release 2026-11-04)
+
+    - added feature: support for AlpineBits HotelData 2022-10 (-p 2022-10)
+
+    - added feature (2022-10): pets; the new, optional -pets <number of pets> option (job parameter
+      "pets") gives the number of pets in the group (default 0):
+        * BookingRule elements with CodeContext = ALPINEBITSEXTRA-PETS (Code = ANY, only a
+          RestrictionStatus) are accepted; with pets, the stay is not possible if any night falls
+          into a period with Status = Close (periods without pets rules are not restricted)
+        * Supplement elements with InvType = ALPINEBITSEXTRA-PETS are only applied when pets are
+          present; the "per person" charge types (20, 21) are applied per pet
+
+    - note (2022-10): mandatory supplements with ChargeTypeCode 1 / 24 are counted as one item per
+      day / per stay, as rtapp already did
+
+    - note (2022-10): the text of the standard drops ChargeTypeCode 12 from the list of values,
+      but still uses it in the per stay computation and the 2022-10 schema still allows it, so
+      rtapp keeps accepting it; ChargeTypeCode 14 used in the pets supplement example is neither
+      in the list nor in the schema and is rejected
+
+
 rtapp v. 2.1.1 (release 2026-11-04)
 
     - bug fix: guests declared as children are now classified according to the first OfferRule

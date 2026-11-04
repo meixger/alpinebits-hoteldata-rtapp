@@ -25,6 +25,12 @@
 var SAMPLE_2020 = 'samples/2020-10/RatePlans-OTA_HotelRatePlanNotifRQ.xml';
 var EMOJI_2020 = 'samples/2020-10/RatePlans-OTA_HotelRatePlanNotifRQ-offer-with-emojis.xml';
 var OFFSET_2020 = 'samples/2020-10/RatePlans-MinMaxBookingOffset.xml';
+var SAMPLE_2022 = 'samples/2022-10/RatePlans-OTA_HotelRatePlanNotifRQ.xml';
+var EMOJI_2022 = 'samples/2022-10/RatePlans-OTA_HotelRatePlanNotifRQ-offer-with-emojis.xml';
+var OFFSET_2022 = 'samples/2022-10/RatePlans-OTA_HotelRatePlanNotifRQ-min-max-booking-offset.xml';
+
+var FROM_2022 = ['2022-10', '2024-10', '2026-10'];
+var BEFORE_2022 = ['2017-10', '2018-10', '2020-10'];
 
 module.exports = [
 
@@ -131,6 +137,96 @@ module.exports = [
         file: OFFSET_2020, occ: ['FW', 1, 2, 4, 'undefined'],
         arr: '2014-11-03', dep: '2014-11-08', adults: 2,
         error: /static/
+    },
+
+    // official samples (2022-10) ---------------------------------------------------------------------------------
+
+    {
+        name: 'sample 2022-10: 2 adults + children 3, 15',
+        file: SAMPLE_2022, occ: ['double', 2, 2, 4, 'undefined'],
+        arr: '2023-03-03', dep: '2023-03-08', adults: 2, children: [3, 15],
+        expect: {double: 1488}
+    },
+    {
+        name: 'sample 2022-10: 2 adults, no children',
+        file: SAMPLE_2022, occ: ['double', 2, 2, 2, 'undefined'],
+        arr: '2023-03-03', dep: '2023-03-08', adults: 2,
+        expect: {double: 960}
+    },
+    {
+        name: 'sample 2022-10: 4 nights violate the booking rule LOS',
+        file: SAMPLE_2022, occ: ['double', 2, 2, 4, 'undefined'],
+        arr: '2023-03-03', dep: '2023-03-07', adults: 2,
+        expect: {}
+    },
+    {
+        name: 'sample 2022-10 (contrib, emojis): 2 adults + children 3, 15',
+        file: EMOJI_2022, occ: ['double', 2, 2, 4, 'undefined'],
+        arr: '2021-03-03', dep: '2021-03-08', adults: 2, children: [3, 15],
+        expect: {double: 1488}
+    },
+    {
+        name: 'sample 2022-10 (contrib, min-max-booking-offset): still without static rate, rejected',
+        file: OFFSET_2022, occ: ['FW', 1, 2, 4, 'undefined'],
+        arr: '2014-11-03', dep: '2014-11-08', adults: 2,
+        error: /static/
+    },
+
+    // pets (2022-10) -----------------------------------------------------------------------------------------------
+
+    {
+        name: 'pets: no pets, pets supplements are not applied',
+        file: 'fixtures/pets.xml', occ: ['double', 1, 2, 4, 'undefined'], versions: FROM_2022,
+        arr: '2014-03-01', dep: '2014-03-06', adults: 2,
+        expect: {double: 960}
+    },
+    {
+        name: 'pets: 1 pet in an Open period',
+        file: 'fixtures/pets.xml', occ: ['double', 1, 2, 4, 'undefined'], versions: FROM_2022,
+        arr: '2014-03-01', dep: '2014-03-06', adults: 2, pets: 1,
+        expect: {double: 1025}      // 960 + 5 * 8 + 25
+    },
+    {
+        name: 'pets: 2 pets, per person charge types are applied per pet',
+        file: 'fixtures/pets.xml', occ: ['double', 1, 2, 4, 'undefined'], versions: FROM_2022,
+        arr: '2014-03-01', dep: '2014-03-06', adults: 2, pets: 2,
+        expect: {double: 1065}      // 960 + 5 * 2 * 8 + 25
+    },
+    {
+        name: 'pets: 1 pet, stay touches a Close period',
+        file: 'fixtures/pets.xml', occ: ['double', 1, 2, 4, 'undefined'], versions: FROM_2022,
+        arr: '2014-03-08', dep: '2014-03-13', adults: 2, pets: 1,
+        expect: {}
+    },
+    {
+        name: 'pets: no pets, the Close period does not matter',
+        file: 'fixtures/pets.xml', occ: ['double', 1, 2, 4, 'undefined'], versions: FROM_2022,
+        arr: '2014-03-08', dep: '2014-03-13', adults: 2,
+        expect: {double: 960}
+    },
+    {
+        name: 'pets: 1 pet, departure on the first Close day is allowed',
+        file: 'fixtures/pets.xml', occ: ['double', 1, 2, 4, 'undefined'], versions: FROM_2022,
+        arr: '2014-03-06', dep: '2014-03-11', adults: 2, pets: 1,
+        expect: {double: 1025}
+    },
+    {
+        name: 'pets: 1 pet, period not covered by any pets rule is not restricted',
+        file: 'fixtures/pets.xml', occ: ['double', 1, 2, 4, 'undefined'], versions: FROM_2022,
+        arr: '2014-03-21', dep: '2014-03-26', adults: 2, pets: 1,
+        expect: {double: 1025}
+    },
+    {
+        name: 'pets: before 2022-10 pets booking rules are invalid',
+        file: 'fixtures/pets.xml', occ: ['double', 1, 2, 4, 'undefined'], versions: BEFORE_2022,
+        arr: '2014-03-01', dep: '2014-03-06', adults: 2,
+        error: /CodeContext/
+    },
+    {
+        name: 'pets: before 2022-10 the pets parameter is not allowed',
+        file: SAMPLE_2020, occ: ['double', 2, 2, 4, 'undefined'], versions: BEFORE_2022,
+        arr: '2014-03-03', dep: '2014-03-08', adults: 2, pets: 1,
+        error: /since protocol version 2022-10/
     },
 
     // regression fixtures ----------------------------------------------------------------------------------------
