@@ -361,6 +361,18 @@ module.exports = [
         expect: {double: 1200}      // 5 * (2 * 96 + 48)
     },
     {
+        name: 'two rate plans for the same room category give one result each',
+        file: 'fixtures/two-plans.xml', occ: ['double', 1, 2, 4, 'undefined'],
+        arr: '2014-03-01', dep: '2014-03-08', adults: 2,
+        expect_by_plan: {'FN-7-2': {double: 960}, 'OCC-2-10': {double: 1344}}      // 5 * 192, 7 * 192
+    },
+    {
+        name: 'two rate plans: only the second one is bookable for 1 adult',
+        file: 'fixtures/two-plans.xml', occ: ['double', 1, 2, 4, 'undefined'],
+        arr: '2014-03-01', dep: '2014-03-08', adults: 1,
+        expect_by_plan: {'FN-7-2': {double: 530}}      // 5 * 106 (the last 2 of 7 nights are free)
+    },
+    {
         name: 'invalid MinAdvancedBookingOffset gives a validation error',
         file: 'fixtures/invalid-booking-offset.xml', occ: ['double', 1, 2, 4, 'undefined'],
         arr: '2014-03-01', dep: '2014-03-06', adults: 2,

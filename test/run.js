@@ -23,14 +23,13 @@ var versions_all = engine.SUPPORTED_VERSIONS;
 
 var n_ok = 0, n_fail = 0;
 
-function same(a, b) {
-    return JSON.stringify(sorted(a)) === JSON.stringify(sorted(b));
-}
-
-function sorted(o) {
+function sorted_deep(o) {
+    if (o === null || typeof o !== 'object') {
+        return o;
+    }
     var r = {};
     Object.keys(o).sort().forEach(function (k) {
-        r[k] = o[k];
+        r[k] = sorted_deep(o[k]);
     });
     return r;
 }
@@ -65,10 +64,14 @@ cases.forEach(function (tc) {
         }
 
         var ok;
+        // expect is compared to the result by InvTypeCode, expect_by_plan to the result by RatePlanCode
+        var res = (err === undefined ? (tc.expect_by_plan !== undefined ? got.result_by_plan : got.result) : undefined);
+        var exp = (tc.expect_by_plan !== undefined ? tc.expect_by_plan : tc.expect);
+
         if (tc.error !== undefined) {
             ok = err !== undefined && tc.error.test(err);
         } else {
-            ok = err === undefined && same(got.result, tc.expect);
+            ok = err === undefined && JSON.stringify(sorted_deep(res)) === JSON.stringify(sorted_deep(exp));
         }
 
         if (ok) {
@@ -79,8 +82,8 @@ cases.forEach(function (tc) {
         } else {
             n_fail++;
             console.log('FAIL ' + label);
-            console.log('     expected: ' + (tc.error !== undefined ? 'error matching ' + tc.error : JSON.stringify(tc.expect)));
-            console.log('     got:      ' + (err !== undefined ? 'error: ' + err : JSON.stringify(got.result)));
+            console.log('     expected: ' + (tc.error !== undefined ? 'error matching ' + tc.error : JSON.stringify(exp)));
+            console.log('     got:      ' + (err !== undefined ? 'error: ' + err : JSON.stringify(res)));
             if (verbose && got) {
                 console.log(got.info2);
             }

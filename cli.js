@@ -43,6 +43,9 @@
  -v   also prints out the debug output that details how the total cost was calculated
  -vv  is like -v, with even more debug output that dumps the rateplans
 
+ the result is printed as JSON: { InvTypeCode: total cost, ... } if the rate plans message contains
+ a single RatePlan, otherwise { RatePlanCode: { InvTypeCode: total cost, ... }, ... }
+
  -b <booking_date> is optional and used to test Min/MaxAdvancedBookingOffset, if the date is not
  given the current date is assumed
 
@@ -214,7 +217,14 @@ try {
         console.log(ret.info2);
     }
 
-    console.log(JSON.stringify(ret.result));
+    // with a single RatePlan the result is printed by InvTypeCode (as always), with more
+    // RatePlan elements it is printed by RatePlanCode and InvTypeCode
+
+    if (ret.plan_count > 1) {
+        console.log(JSON.stringify(ret.result_by_plan));
+    } else {
+        console.log(JSON.stringify(ret.result));
+    }
 
     console.log();
 
