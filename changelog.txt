@@ -1,3 +1,38 @@
+rtapp v. 3.0.0 (release 2026-11-04)
+
+    - added feature: support for AlpineBits HotelData 2026-10 (-p 2026-10):
+
+        * the cost computation follows the restructured algorithm of section 4.4.2: family offers
+          are applied before children are transformed into adults (steps 4 and 5); step 0 (guest
+          classification) is applied to all versions since rtapp 2.1.1
+
+        * MaxAdultOccupancy: the new, optional -ia <code> <max adult occupancy> option (job parameter
+          "adult_occupancy", pairs of code and value) rejects stays with more adults (after step 0)
+
+        * family offers require the first OfferRule to allow children (adult MinAge and child
+          Occupancy element), otherwise the rate plan is invalid
+
+        * RatePlanNotifType = "Full" was removed, "New" is required again
+
+        * the pets value was renamed from ALPINEBITSEXTRA-PETS to ALPINEBITS-PETS (CodeContext of
+          BookingRule and InvType of Supplement)
+
+    - added feature (all versions): rate plan joining (RatePlanID / RatePlanQualifier): alternative
+      versions take offers, the static rate and the static supplements from their master
+
+    - changed (all versions): when the rate plans message contains more than one RatePlan, cli.js
+      prints the result by RatePlanCode and InvTypeCode, since with the result by InvTypeCode only
+      the last matching RatePlan survived; the engine returns both (result, result_by_plan)
+
+    - changed (all versions): a static Supplement without date dependent elements is no longer an
+      error, the supplement is simply not available
+
+    - note: the 2026-10 sample RatePlans-OTA_HotelRatePlanNotifRQ-special-offer.xml puts an
+      ALPINEBITSDOW PrerequisiteInventory into a date dependent Supplement, while section 4.4.1
+      only allows it in the static Supplement: rtapp rejects the sample (a corrected copy is in
+      test/fixtures/special-offer-fixed.xml)
+
+
 rtapp v. 2.3.0 (release 2026-11-04)
 
     - added feature: support for AlpineBits HotelData 2024-10 (-p 2024-10)

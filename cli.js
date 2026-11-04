@@ -29,6 +29,8 @@
 
  [ -pets <number of pets> ]
 
+ [ -ia <code> <max adult occupancy> [ ... repeated as needed ] ]
+
  [ -p <protocol_version> ]
 
  [ -v  | -vv ]
@@ -52,7 +54,10 @@
  -pets <number of pets> is optional (default 0) and only allowed with protocol version 2022-10 or later,
  it is used to check pets BookingRules and to apply pets supplements
 
- -p <protocol_version> is optional and can be 2017-10 (the default), 2018-10, 2020-10, 2022-10 or 2024-10
+ -ia <code> <max adult occupancy> is optional and only allowed with protocol version 2026-10 or later,
+ it gives the MaxAdultOccupancy of the room categories that have one (std <= value <= max)
+
+ -p <protocol_version> is optional and can be 2017-10 (the default), 2018-10, 2020-10, 2022-10, 2024-10 or 2026-10
 
 
  author:
@@ -69,7 +74,7 @@ var fs = require('fs');
 var engine = require('./lib/engine');
 
 
-var rpmsg_name, rpmsg_data, arrival, departure, num_adults, children_ages = [], occupancy = [], booking_date, protocol_version, pets;
+var rpmsg_name, rpmsg_data, arrival, departure, num_adults, children_ages = [], occupancy = [], adult_occupancy = [], booking_date, protocol_version, pets;
 
 var show_info1 = false;
 var show_info2 = false;
@@ -90,6 +95,7 @@ if (process.argv.length <= 2) {
     console.log('                 [ -c <child one age> [ <child two age> [...] ] ]');
     console.log('                 [ -b <booking_date> ]');
     console.log('                 [ -pets <number of pets> ]');
+    console.log('                 [ -ia <code> <max adult occupancy> [...] ]');
     console.log('                 [ -p <protocol_version> ]');
     console.log('                 [ -v  | -vv ]');
     process.exit(0);
@@ -116,6 +122,7 @@ for (i = 2; i < process.argv.length; i++) {
             case '-b':
             case '-p':
             case '-pets':
+            case '-ia':
                 state = str;
                 break;
             default:
@@ -160,6 +167,9 @@ for (i = 2; i < process.argv.length; i++) {
             case '-pets':
                 pets = str;
                 break;
+            case '-ia':
+                adult_occupancy.push(str);
+                break;
             default:
                 err_exit('could not parse argument list near token: ' + str);
         }
@@ -203,6 +213,7 @@ try {
         num_adults: num_adults,
         children_ages: children_ages,
         occupancy: occupancy,
+        adult_occupancy: adult_occupancy,
         booking_date: booking_date,
         protocol_version: protocol_version,
         pets: pets

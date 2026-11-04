@@ -57,7 +57,8 @@ cases.forEach(function (tc) {
                 occupancy: tc.occ.slice(),
                 booking_date: tc.booking || '2014-01-01',
                 protocol_version: v,
-                pets: tc.pets
+                pets: tc.pets,
+                adult_occupancy: tc.adult_occ
             });
         } catch (ex) {
             err = String(ex);

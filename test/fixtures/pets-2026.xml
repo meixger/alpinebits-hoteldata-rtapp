@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- rtapp regression fixture: pets booking rules and pets supplements (2026-10: ALPINEBITS-PETS) -->
+<OTA_HotelRatePlanNotifRQ xmlns="http://www.opentravel.org/OTA/2003/05" Version="1.000">
+    <RatePlans HotelCode="123" HotelName="Frangart Inn">
+        <RatePlan RatePlanNotifType="New" CurrencyCode="EUR" RatePlanCode="PETS">
+            <BookingRules>
+                <BookingRule Start="2014-03-01" End="2014-03-10" CodeContext="ALPINEBITS-PETS" Code="ANY">
+                    <RestrictionStatus Restriction="Master" Status="Open"/>
+                </BookingRule>
+                <BookingRule Start="2014-03-11" End="2014-03-20" CodeContext="ALPINEBITS-PETS" Code="ANY">
+                    <RestrictionStatus Restriction="Master" Status="Close"/>
+                </BookingRule>
+            </BookingRules>
+            <Rates>
+                <Rate RateTimeUnit="Day" UnitMultiplier="1">
+                    <BaseByGuestAmts>
+                        <BaseByGuestAmt Type="7"/>
+                    </BaseByGuestAmts>
+                    <MealsIncluded MealPlanIndicator="true" MealPlanCodes="12"/>
+                </Rate>
+                <Rate InvTypeCode="double" Start="2014-03-01" End="2014-04-30">
+                    <BaseByGuestAmts>
+                        <BaseByGuestAmt NumberOfGuests="1" AgeQualifyingCode="10" AmountAfterTax="106"/>
+                        <BaseByGuestAmt NumberOfGuests="2" AgeQualifyingCode="10" AmountAfterTax="96"/>
+                    </BaseByGuestAmts>
+                    <AdditionalGuestAmounts>
+                        <AdditionalGuestAmount AgeQualifyingCode="10" Amount="76.8"/>
+                        <AdditionalGuestAmount AgeQualifyingCode="8"              MaxAge="3"  Amount="0"/>
+                        <AdditionalGuestAmount AgeQualifyingCode="8"  MinAge="3"  MaxAge="6"  Amount="38.4"/>
+                        <AdditionalGuestAmount AgeQualifyingCode="8"  MinAge="6"  MaxAge="10" Amount="48"/>
+                        <AdditionalGuestAmount AgeQualifyingCode="8"  MinAge="10" MaxAge="16" Amount="67.2"/>
+                    </AdditionalGuestAmounts>
+                </Rate>
+            </Rates>
+            <Supplements>
+                <Supplement InvType="ALPINEBITS-PETS" InvCode="PET" AddToBasicRateIndicator="true" MandatoryIndicator="true" ChargeTypeCode="21"/>
+                <Supplement InvType="ALPINEBITS-PETS" InvCode="PET" Amount="8" Start="2014-03-01" End="2014-04-30"/>
+                <Supplement InvType="ALPINEBITS-PETS" InvCode="PETCLEAN" AddToBasicRateIndicator="true" MandatoryIndicator="true" ChargeTypeCode="18"/>
+                <Supplement InvType="ALPINEBITS-PETS" InvCode="PETCLEAN" Amount="25" Start="2014-03-01" End="2014-04-30"/>
+            </Supplements>
+            <Offers>
+                <Offer>
+                    <OfferRules>
+                        <OfferRule>
+                            <Occupancy AgeQualifyingCode="10" MinAge="16"/>
+                            <Occupancy AgeQualifyingCode="8"/>
+                        </OfferRule>
+                    </OfferRules>
+                </Offer>
+            </Offers>
+            <Description Name="title">
+                <Text TextFormat="PlainText" Language="en">pets booking rules and pets supplements (2026-10: ALPINEBITS-PETS)</Text>
+            </Description>
+        </RatePlan>
+    </RatePlans>
+</OTA_HotelRatePlanNotifRQ>
