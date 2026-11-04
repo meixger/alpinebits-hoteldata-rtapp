@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- rtapp regression fixture: non repeatable free nights offer 10/2 -->
+<OTA_HotelRatePlanNotifRQ xmlns="http://www.opentravel.org/OTA/2003/05" Version="1.000">
+    <RatePlans HotelCode="123" HotelName="Frangart Inn">
+        <RatePlan RatePlanNotifType="New" CurrencyCode="EUR" RatePlanCode="FN-10-2">
+            <Rates>
+                <Rate RateTimeUnit="Day" UnitMultiplier="1">
+                    <BaseByGuestAmts>
+                        <BaseByGuestAmt Type="7"/>
+                    </BaseByGuestAmts>
+                    <MealsIncluded MealPlanIndicator="true" MealPlanCodes="12"/>
+                </Rate>
+                <Rate InvTypeCode="double" Start="2014-03-01" End="2014-04-30">
+                    <BaseByGuestAmts>
+                        <BaseByGuestAmt NumberOfGuests="1" AgeQualifyingCode="10" AmountAfterTax="106"/>
+                        <BaseByGuestAmt NumberOfGuests="2" AgeQualifyingCode="10" AmountAfterTax="96"/>
+                    </BaseByGuestAmts>
+                    <AdditionalGuestAmounts>
+                        <AdditionalGuestAmount AgeQualifyingCode="10" Amount="76.8"/>
+                        <AdditionalGuestAmount AgeQualifyingCode="8"              MaxAge="3"  Amount="0"/>
+                        <AdditionalGuestAmount AgeQualifyingCode="8"  MinAge="3"  MaxAge="6"  Amount="38.4"/>
+                        <AdditionalGuestAmount AgeQualifyingCode="8"  MinAge="6"  MaxAge="10" Amount="48"/>
+                        <AdditionalGuestAmount AgeQualifyingCode="8"  MinAge="10" MaxAge="16" Amount="67.2"/>
+                    </AdditionalGuestAmounts>
+                </Rate>
+            </Rates>
+            <Offers>
+                <Offer>
+                    <OfferRules>
+                        <OfferRule>
+                            <Occupancy AgeQualifyingCode="10" MinAge="16"/>
+                            <Occupancy AgeQualifyingCode="8"/>
+                        </OfferRule>
+                    </OfferRules>
+                </Offer>
+                <Offer>
+                    <Discount Percent="100" NightsRequired="10" NightsDiscounted="2"/>
+                </Offer>
+            </Offers>
+            <Description Name="title">
+                <Text TextFormat="PlainText" Language="en">non repeatable free nights offer 10/2</Text>
+            </Description>
+        </RatePlan>
+    </RatePlans>
+</OTA_HotelRatePlanNotifRQ>
