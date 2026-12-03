@@ -591,6 +591,15 @@ module.exports = [].concat(pets_cases('fixtures/pets.xml', ONLY_2022_2024), pets
         file: 'fixtures/invalid-booking-offset.xml', occ: ['double', 1, 2, 4, 'undefined'],
         arr: '2014-03-01', dep: '2014-03-06', adults: 2,
         error: /invalid MinAdvancedBookingOffset/
+    },
+
+    // bug 126 fixtures ----------------------------------------------------------------------------------------
+
+    {
+        name: 'bug 126 children as adults standard occupancy 4',
+        file: 'fixtures/bug126-E771292-RO.xml', occ: ['D', 2, 4, 4, 'undefined'],
+        arr: '2026-11-21', dep: '2026-11-25', adults: 2, children: [5],
+        expect: {D: 520}  // Expected 4 nights * 130 per room = 520
     }
 
 ]);
